@@ -1,5 +1,5 @@
 {
- "cursor": "2026-11-28T20:35:49Z",
+ "cursor": "2026-11-28T20:39:46Z",
  "backfill": {
   "since": "2026-06-07T11:50:07Z",
   "done": false,
@@ -9,7 +9,7 @@
   "stalled": "2026-11-17T23:35:49Z"
  },
  "uploaded": {
-  "tgads/data/2026-11.json": "3c950e6f3f8a0b8d",
+  "tgads/data/2026-11.json": "c621918950cabc34",
   "tgads/fonts/OFL.txt": "9a5f8ab8125359f6",
   "tgads/fonts/Vazirmatn-UI-FD-Black.woff2": "db8bd92f6a15d45a",
   "tgads/fonts/Vazirmatn-UI-FD-Bold.woff2": "d86fa716f9fb426f",
@@ -20,7 +20,7 @@
   "tgads/channels/fonts/Vazirmatn-UI-FD-Black.woff2": "db8bd92f6a15d45a",
   "tgads/channels/fonts/Vazirmatn-UI-FD-Bold.woff2": "d86fa716f9fb426f",
   "tgads/channels/fonts/Vazirmatn-UI-FD-Regular.woff2": "8c30cfd1abcca3d7",
-  "tgads/channels/channels.json": "1e4fdf50116a0083",
+  "tgads/channels/channels.json": "e494ccc8964f134f",
   "tgads/data/2026-08.json": "ff4ac28906eb8791",
   "tgads/data/2026-09.json": "57eb880d00b8b7d2",
   "tgads/data/2026-04.json": "43aa059aab55b494",
@@ -29,29 +29,17 @@
   "tgads/data/2026-07.json": "b30d4bbec31caeb1",
   "tgads/data/2026-10.json": "7494963eb282ada6",
   "tgads/data/2025-07.json": "d5de5ed5ad6c4cda",
-  "tgads/channels/channels-00.json": "fc9db2948758280a",
-  "tgads/channels/channels-01.json": "1d46ca8be0a1bce9",
-  "tgads/channels/channels-02.json": "7e3c59be1f559d08",
-  "tgads/channels/channels-03.json": "20adb9a70eb2938b",
-  "tgads/channels/channels-04.json": "6c600713b47afdc4",
-  "tgads/channels/channels-05.json": "822afbeb261be1c3",
-  "tgads/channels/channels-06.json": "cb682f4020a57af0",
-  "tgads/channels/channels-07.json": "1ae8912a8a2e3e1c",
-  "tgads/channels/channels-08.json": "04eaeb75ad86b078"
+  "tgads/channels/channels-00.json": "a8a5c479ecd6e00c",
+  "tgads/channels/channels-01.json": "2d57b2e4fa42bba0",
+  "tgads/channels/channels-02.json": "39971d523b20ec9f",
+  "tgads/channels/channels-03.json": "f86576bf1ad9019f",
+  "tgads/channels/channels-04.json": "6a89d7a8515c2069",
+  "tgads/channels/channels-05.json": "783d3e042ee4c0dd",
+  "tgads/channels/channels-06.json": "55cdcaeef40c0edd",
+  "tgads/channels/channels-07.json": "3be942a2b11ee8cc",
+  "tgads/channels/channels-08.json": "2e8f85746e738099"
  },
  "runs": [
-  {
-   "at": "2026-11-26T18:36:02Z",
-   "ok": true,
-   "error": null,
-   "new": 12,
-   "updated": 6,
-   "media": 0,
-   "missed": 0,
-   "sent_media": 0,
-   "sent_files": 1,
-   "secs": 15
-  },
   {
    "at": "2026-11-26T19:35:56Z",
    "ok": true,
@@ -759,9 +747,21 @@
    "sent_media": 0,
    "sent_files": 1,
    "secs": 12
+  },
+  {
+   "at": "2026-11-28T21:39:47Z",
+   "ok": true,
+   "error": null,
+   "new": 0,
+   "updated": 1,
+   "media": 0,
+   "missed": 0,
+   "sent_media": 0,
+   "sent_files": 11,
+   "secs": 26
   }
  ],
- "last_upload_ok": "2026-11-28T21:35:56Z",
+ "last_upload_ok": "2026-11-28T21:40:06Z",
  "lang_seen": {
   "-": 1217,
   "tr": 63,
@@ -770,7 +770,7 @@
   "ar": 421,
   "my": 47,
   "en": 496,
-  "fa": 20121,
+  "fa": 20134,
   "uz": 63,
   "zh": 26,
   "id": 44,
