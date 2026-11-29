@@ -181,7 +181,7 @@ class PreviewClient:
 class Concurrency:
     def __init__(self, maximum):
         self.maximum = maximum
-        self.limit = min(3, maximum)
+        self.limit = min(8, maximum)
         self.clean = 0
         self.errors = 0
 
@@ -285,7 +285,7 @@ def run(args):
                     unresolved = db.execute("SELECT 1 FROM jobs WHERE status='pending' AND priority<2 LIMIT 1").fetchone()
                     jobs = db.execute("""SELECT username,existing,attempts FROM jobs WHERE status='pending'
                         AND ready<=? AND priority<? ORDER BY priority,members DESC,username LIMIT ?""",
-                        (time.time(),2 if unresolved else 3,concurrency.limit)).fetchall()
+                        (time.time(),2 if unresolved else 3,concurrency.limit * 4)).fetchall()
                     if not jobs:
                         if not db.execute("SELECT 1 FROM jobs WHERE status='pending' LIMIT 1").fetchone():
                             break
@@ -323,5 +323,5 @@ if __name__=='__main__':
     parser.add_argument('--seed',type=Path,default=None)
     parser.add_argument('--min-interval',type=float,default=None)
     parser.add_argument('--max-batches',type=int,default=0)
-    parser.add_argument('--concurrency',type=int,choices=range(1,17),default=5)
+    parser.add_argument('--concurrency',type=int,choices=range(1,33),default=5)
     run(parser.parse_args())

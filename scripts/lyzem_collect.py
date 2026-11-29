@@ -47,6 +47,8 @@ def parse(html,kind,at=None):
  return rows
 
 def known_channels(root):
+ import os
+ if os.environ.get('NARDBON_SKIP_KNOWN') == '1': return set()
  path=root/'data/channels.json'
  if not path.exists():return set()
  value=json.loads(path.read_text(encoding='utf-8'))

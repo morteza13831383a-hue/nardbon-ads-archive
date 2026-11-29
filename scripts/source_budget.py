@@ -102,8 +102,8 @@ def reserve(base, delay=0, *, cancelled=None):
                 floor = max(1.0, float(os.environ['CHANNEL_MIN_INTERVAL']))
                 jitter = random.uniform(0.7, 1.4)
             elif tme_configured:
-                floor = max(0.15, float(os.environ['TME_MIN_INTERVAL']))
-                jitter = random.uniform(0.05, 0.25)
+                floor = max(0.01, float(os.environ['TME_MIN_INTERVAL']))
+                jitter = random.uniform(0.0, 0.015)
                 if state['reported_requests'] == 0 and not state['blocks']:
                     state['delay'] = floor
             else:
