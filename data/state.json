@@ -1,5 +1,5 @@
 {
- "cursor": "2026-11-30T00:35:53Z",
+ "cursor": "2026-11-30T01:36:08Z",
  "backfill": {
   "since": "2026-06-07T11:50:07Z",
   "done": false,
@@ -9,7 +9,7 @@
   "stalled": "2026-11-17T23:35:49Z"
  },
  "uploaded": {
-  "tgads/data/2026-11.json": "53953a22e862091b",
+  "tgads/data/2026-11.json": "85fe232013cba4fc",
   "tgads/fonts/OFL.txt": "9a5f8ab8125359f6",
   "tgads/fonts/Vazirmatn-UI-FD-Black.woff2": "db8bd92f6a15d45a",
   "tgads/fonts/Vazirmatn-UI-FD-Bold.woff2": "d86fa716f9fb426f",
@@ -20,7 +20,7 @@
   "tgads/channels/fonts/Vazirmatn-UI-FD-Black.woff2": "db8bd92f6a15d45a",
   "tgads/channels/fonts/Vazirmatn-UI-FD-Bold.woff2": "d86fa716f9fb426f",
   "tgads/channels/fonts/Vazirmatn-UI-FD-Regular.woff2": "8c30cfd1abcca3d7",
-  "tgads/channels/channels.json": "f4ab95c64fe3cd67",
+  "tgads/channels/channels.json": "b16968acf1b28481",
   "tgads/data/2026-08.json": "ff4ac28906eb8791",
   "tgads/data/2026-09.json": "57eb880d00b8b7d2",
   "tgads/data/2026-04.json": "43aa059aab55b494",
@@ -29,31 +29,19 @@
   "tgads/data/2026-07.json": "b30d4bbec31caeb1",
   "tgads/data/2026-10.json": "7494963eb282ada6",
   "tgads/data/2025-07.json": "d5de5ed5ad6c4cda",
-  "tgads/channels/channels-00.json": "495be3b90834e81f",
+  "tgads/channels/channels-00.json": "34d12378328952b0",
   "tgads/channels/channels-01.json": "52610d9bf0e76b16",
   "tgads/channels/channels-02.json": "14ed9fd54f4e236e",
   "tgads/channels/channels-03.json": "c5beb2c6b7b2c3a3",
   "tgads/channels/channels-04.json": "4ffd98fc7c76c69f",
   "tgads/channels/channels-05.json": "cdbffeb184bdb27a",
   "tgads/channels/channels-06.json": "9d941df48bdd0c01",
-  "tgads/channels/channels-07.json": "a94035d1e5f50f1d",
+  "tgads/channels/channels-07.json": "384b48e3a9eb8b84",
   "tgads/channels/channels-08.json": "4901368bbfe4f19f",
   "tgads/channels/channels-09.json": "63d83977d20a65be",
   "tgads/channels/channels-10.json": "87ee0a1705ce315c"
  },
  "runs": [
-  {
-   "at": "2026-11-28T03:35:55Z",
-   "ok": true,
-   "error": null,
-   "new": 6,
-   "updated": 1,
-   "media": 0,
-   "missed": 0,
-   "sent_media": 0,
-   "sent_files": 1,
-   "secs": 43
-  },
   {
    "at": "2026-11-28T04:36:15Z",
    "ok": true,
@@ -761,18 +749,30 @@
    "sent_media": 0,
    "sent_files": 1,
    "secs": 13
+  },
+  {
+   "at": "2026-11-30T02:36:09Z",
+   "ok": true,
+   "error": null,
+   "new": 6,
+   "updated": 4,
+   "media": 0,
+   "missed": 0,
+   "sent_media": 0,
+   "sent_files": 4,
+   "secs": 18
   }
  ],
- "last_upload_ok": "2026-11-30T01:36:01Z",
+ "last_upload_ok": "2026-11-30T02:36:20Z",
  "lang_seen": {
-  "-": 1332,
+  "-": 1335,
   "tr": 63,
   "he": 39,
   "ru": 732,
   "ar": 442,
   "my": 47,
   "en": 496,
-  "fa": 20803,
+  "fa": 20815,
   "uz": 63,
   "zh": 26,
   "id": 44,
