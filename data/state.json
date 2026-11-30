@@ -1,5 +1,5 @@
 {
- "cursor": "2026-11-30T12:35:53Z",
+ "cursor": "2026-11-30T12:55:44Z",
  "backfill": {
   "since": "2026-06-07T11:50:07Z",
   "done": false,
@@ -9,7 +9,7 @@
   "stalled": "2026-11-17T23:35:49Z"
  },
  "uploaded": {
-  "tgads/data/2026-11.json": "a51641add8aa3e0c",
+  "tgads/data/2026-11.json": "9f8b54a00c2d7a79",
   "tgads/fonts/OFL.txt": "9a5f8ab8125359f6",
   "tgads/fonts/Vazirmatn-UI-FD-Black.woff2": "db8bd92f6a15d45a",
   "tgads/fonts/Vazirmatn-UI-FD-Bold.woff2": "d86fa716f9fb426f",
@@ -20,7 +20,7 @@
   "tgads/channels/fonts/Vazirmatn-UI-FD-Black.woff2": "db8bd92f6a15d45a",
   "tgads/channels/fonts/Vazirmatn-UI-FD-Bold.woff2": "d86fa716f9fb426f",
   "tgads/channels/fonts/Vazirmatn-UI-FD-Regular.woff2": "8c30cfd1abcca3d7",
-  "tgads/channels/channels.json": "31368643136b4d21",
+  "tgads/channels/channels.json": "8000bbba9749facf",
   "tgads/data/2026-08.json": "ff4ac28906eb8791",
   "tgads/data/2026-09.json": "57eb880d00b8b7d2",
   "tgads/data/2026-04.json": "43aa059aab55b494",
@@ -41,21 +41,9 @@
   "tgads/channels/channels-09.json": "63d83977d20a65be",
   "tgads/channels/channels-10.json": "357e70dc5ac704b2",
   "tgads/channels/channels-11.json": "e71dfe8c60439d32",
-  "tgads/channels/channels-12.json": "9cedc15b466a6f82"
+  "tgads/channels/channels-12.json": "e26c8ae9ec23296a"
  },
  "runs": [
-  {
-   "at": "2026-11-28T16:36:01Z",
-   "ok": true,
-   "error": null,
-   "new": 12,
-   "updated": 8,
-   "media": 0,
-   "missed": 0,
-   "sent_media": 0,
-   "sent_files": 1,
-   "secs": 56
-  },
   {
    "at": "2026-11-28T17:35:55Z",
    "ok": true,
@@ -763,18 +751,30 @@
    "sent_media": 0,
    "sent_files": 1,
    "secs": 57
+  },
+  {
+   "at": "2026-11-30T13:55:45Z",
+   "ok": true,
+   "error": null,
+   "new": 4,
+   "updated": 4,
+   "media": 0,
+   "missed": 0,
+   "sent_media": 0,
+   "sent_files": 3,
+   "secs": 19
   }
  ],
- "last_upload_ok": "2026-11-30T13:36:41Z",
+ "last_upload_ok": "2026-11-30T13:55:55Z",
  "lang_seen": {
-  "-": 1397,
+  "-": 1400,
   "tr": 63,
   "he": 39,
   "ru": 732,
   "ar": 446,
   "my": 47,
   "en": 496,
-  "fa": 21000,
+  "fa": 21015,
   "uz": 63,
   "zh": 26,
   "id": 44,
