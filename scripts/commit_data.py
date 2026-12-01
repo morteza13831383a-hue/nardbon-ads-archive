@@ -163,9 +163,11 @@ def main():
                 raise RuntimeError(f"rebase failed without conflicts:\n{r.stdout}\n{r.stderr}")
             r = subprocess.run(["git", "-c", "core.editor=true", "rebase", "--continue"], text=True, capture_output=True)
             rounds += 1
-        if git("push", "-q", "origin", "HEAD:main", check=False).returncode == 0:
+        push = git("push", "-q", "origin", "HEAD:main", check=False)
+        if push.returncode == 0:
             print("pushed")
             return
+        print(f"git push attempt {attempt + 1} failed:\n{push.stdout}{push.stderr}", file=sys.stderr, flush=True)
         time.sleep(5 * (attempt + 1))                 # someone pushed in between: fetch and merge again
     raise RuntimeError("could not push after 5 attempts")
 
