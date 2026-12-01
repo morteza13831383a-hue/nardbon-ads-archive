@@ -1,5 +1,5 @@
 {
- "cursor": "2026-11-30T23:35:59Z",
+ "cursor": "2026-12-01T00:35:59Z",
  "backfill": {
   "since": "2026-06-07T11:50:07Z",
   "done": false,
@@ -9,7 +9,7 @@
   "stalled": "2026-11-17T23:35:49Z"
  },
  "uploaded": {
-  "tgads/data/2026-11.json": "7729e7977d96962e",
+  "tgads/data/2026-11.json": "4874490f954d2272",
   "tgads/fonts/OFL.txt": "9a5f8ab8125359f6",
   "tgads/fonts/Vazirmatn-UI-FD-Black.woff2": "db8bd92f6a15d45a",
   "tgads/fonts/Vazirmatn-UI-FD-Bold.woff2": "d86fa716f9fb426f",
@@ -42,21 +42,9 @@
   "tgads/channels/channels-10.json": "357e70dc5ac704b2",
   "tgads/channels/channels-11.json": "e71dfe8c60439d32",
   "tgads/channels/channels-12.json": "e26c8ae9ec23296a",
-  "tgads/data/2026-12.json": "86efbd745d4ee887"
+  "tgads/data/2026-12.json": "272522200865c305"
  },
  "runs": [
-  {
-   "at": "2026-11-29T01:35:39Z",
-   "ok": true,
-   "error": null,
-   "new": 13,
-   "updated": 3,
-   "media": 0,
-   "missed": 0,
-   "sent_media": 0,
-   "sent_files": 1,
-   "secs": 12
-  },
   {
    "at": "2026-11-29T02:35:49Z",
    "ok": true,
@@ -764,18 +752,30 @@
    "sent_media": 0,
    "sent_files": 2,
    "secs": 18
+  },
+  {
+   "at": "2026-12-01T01:36:00Z",
+   "ok": true,
+   "error": null,
+   "new": 5,
+   "updated": 8,
+   "media": 0,
+   "missed": 0,
+   "sent_media": 0,
+   "sent_files": 2,
+   "secs": 17
   }
  ],
- "last_upload_ok": "2026-12-01T00:36:08Z",
+ "last_upload_ok": "2026-12-01T01:36:08Z",
  "lang_seen": {
-  "-": 1475,
+  "-": 1478,
   "tr": 63,
   "he": 39,
   "ru": 732,
   "ar": 458,
   "my": 47,
   "en": 496,
-  "fa": 21326,
+  "fa": 21342,
   "uz": 63,
   "zh": 26,
   "id": 44,
