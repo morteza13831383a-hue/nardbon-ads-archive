@@ -1,4 +1,5 @@
 """Non-pagination channel discovery using the existing channel checkpoint and outbox."""
+import channel_catalog
 import argparse
 from contextlib import closing
 import filelock as fcntl
@@ -105,7 +106,7 @@ def init(db,args):
                    WHERE kind='listing' AND url LIKE 'https://tgadsspy.com/advertisers/%/channels%'""")
         db.execute("""INSERT OR IGNORE INTO discovery_jobs SELECT url,'placement' FROM queue
                    WHERE kind='channel' AND priority=0""")
-        catalog=json.loads((ROOT/'data/channels.json').read_bytes())
+        catalog=channel_catalog.read(ROOT/'data/channels.json')
         terms={line.split('#',1)[0].strip().casefold() for f in (ROOT/'data').glob('channel_keywords*.txt') for line in f.read_text().splitlines()}
         terms.discard('')
         for row in catalog['rows']:
@@ -149,7 +150,7 @@ def seed_indexes(db, files):
         seed_files(db, [], ROOT/'data/advertiser_seeds.txt', [], None)
         for url, in db.execute("SELECT url FROM queue WHERE kind='listing'"):
             add(url, 'advertiser' if ch.ADV_CHANNELS.fullmatch(urlsplit(url).path) else 'directory')
-        catalog = json.loads((ROOT/'data/channels.json').read_bytes())
+        catalog = channel_catalog.read(ROOT/'data/channels.json')
         for row in catalog['rows']:
             for value in row:
                 if isinstance(value, str) and value.startswith((ch.BASE+'/', '/')):

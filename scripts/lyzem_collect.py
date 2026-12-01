@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Checkpointed Persian Lyzem search for channels and groups."""
+import channel_catalog
 import argparse,base64,hashlib,gzip,json,re,sqlite3,time
 from datetime import datetime,timedelta,time as dt_time,timezone
 from pathlib import Path
@@ -49,9 +50,9 @@ def parse(html,kind,at=None):
 def known_channels(root):
  import os
  if os.environ.get('NARDBON_SKIP_KNOWN') == '1': return set()
- path=root/'data/channels.json'
+ path=channel_catalog.catalog_path(root/'data/channels.json')
  if not path.exists():return set()
- value=json.loads(path.read_text(encoding='utf-8'))
+ value=channel_catalog.read(path)
  if isinstance(value,dict) and 'fields' in value and 'rows' in value:
   position=value['fields'].index('u');return {str(row[position]).lower() for row in value['rows'] if row[position]}
  return {str(u).lower()for u in value}

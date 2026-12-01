@@ -1,4 +1,5 @@
 """Discover Persian channels in Telegram Search Engine's public HTML catalog and sitemap."""
+import channel_catalog
 import argparse
 import base64
 from datetime import datetime, timezone
@@ -162,7 +163,7 @@ def run(args):
     db = connect(args.work_dir)
     if db.execute("SELECT 1 FROM meta WHERE key='hold'").fetchone():
         return
-    if not (args.repo_root / "data/channels.json").is_file():
+    if not channel_catalog.catalog_path(args.repo_root / "data/channels.json").is_file():
         raise ValueError("Missing panel catalog")
     known = known_channels(args.repo_root)
     for path in args.known_db:

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Export the committed channel catalog and upload small parts to the download host."""
+import channel_catalog
 import argparse
 import csv
 from datetime import datetime, timezone
@@ -37,7 +38,7 @@ def csv_cell(value):
 
 
 def export(source,out,max_part_bytes=2_000_000):
-    data=json.loads(source.read_text(encoding='utf-8'))
+    data=channel_catalog.read(source)
     fields=[FIELD_NAMES.get(key,key)for key in data['fields']]
     out.mkdir(parents=True,exist_ok=True)
     for old in out.glob('channels-*'):

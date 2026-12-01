@@ -14,6 +14,7 @@ content:
   anything else     the other side's version (this job re-creates it next run)
 Usage: python scripts/commit_data.py "commit message"
 """
+import channel_catalog
 import json
 import subprocess
 import sys
@@ -29,8 +30,8 @@ def git(*args, check=True, capture=False):
     return r.stdout if capture else r
 
 
-def show(stage, path):
-    r = subprocess.run(["git", "show", f":{stage}:{path}"], text=True, capture_output=True)
+def show(stage, path, binary=False):
+    r = subprocess.run(["git", "show", f":{stage}:{path}"], text=not binary, capture_output=True)
     return r.stdout if r.returncode == 0 else None
 
 
@@ -75,7 +76,7 @@ def merge_state(upstream, mine):
 
 
 def merge_channels(upstream, mine):
-    up, me = json.loads(upstream or "{}"), json.loads(mine or "{}")
+    up, me = channel_catalog.decode(upstream or b"{}"), channel_catalog.decode(mine or b"{}")
     fields = me.get("fields") or up.get("fields") or []
     rows = {}
     for body in (up, me):
@@ -129,6 +130,14 @@ def normalize_shards():
 def resolve():
     files = git("diff", "--name-only", "--diff-filter=U", capture=True).split()
     for path in files:
+        if path == "data/channels.json.gz":
+            from pathlib import Path
+
+            merged = json.loads(merge_channels(show(2, path, binary=True), show(3, path, binary=True)))
+            Path(path).write_bytes(channel_catalog.encode(merged))
+            git("add", path)
+            print(f"merged {path}")
+            continue
         upstream, mine = show(2, path), show(3, path)    # during a rebase: 2 = remote, 3 = this job's commit
         if path.startswith("data/ads/") and path.endswith(".json"):
             text = merge_ads(upstream, mine)

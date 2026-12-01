@@ -9,6 +9,7 @@ deliveries and Actions minutes. Yesterday's numbers are kept in data/daily_stats
 
 Run from sync.yml once a day (needs GH_TOKEN with issues:write, actions:read).
 """
+import channel_catalog
 import datetime as dt
 import glob
 import json
@@ -78,7 +79,7 @@ def collect():
         by_src[a.get("source") or "?"] = by_src.get(a.get("source") or "?", 0) + 1
         m = (a.get("first_seen") or "")[:7]
         by_month[m] = by_month.get(m, 0) + 1
-    ch = json.loads((DATA / "channels.json").read_text("utf-8"))
+    ch = channel_catalog.read(DATA / "channels.json")
     rows = [dict(zip(ch["fields"], r)) for r in ch["rows"]]
     state = json.loads((DATA / "state.json").read_text("utf-8"))
     return {

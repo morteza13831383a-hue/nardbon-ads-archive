@@ -12,6 +12,7 @@ Every run (GitHub Actions, every 30 minutes):
                   retried on the next run; nothing is dropped until the host has it.
 The source of truth is data/ in this repository (committed after each run).
 """
+import channel_catalog
 import datetime as dt
 import ftplib
 import hashlib
@@ -612,7 +613,7 @@ def channel_parts():
     """Split data/channels.json into channels-NN.json parts plus a small channels.json index
     {"at", "fields", "parts": [...], "rows": []}, because the host's receiver rejects one big file."""
     import tempfile
-    body = json.loads(channels.CHANNELS_F.read_text("utf-8"))
+    body = channel_catalog.read(channels.CHANNELS_F)
     rows, out = body.get("rows") or [], pathlib.Path(tempfile.mkdtemp(prefix="chparts-"))
     names, files = [], []
     for i in range(0, max(len(rows), 1), CH_PART_ROWS):
@@ -677,7 +678,7 @@ def upload(ads, state, run):
         if PANEL_CH.exists():
             files += [(f, f"{CH_ROOT}/{f.relative_to(PANEL_CH).as_posix()}") for f in sorted(PANEL_CH.rglob("*")) if f.is_file()]
             files += [(f, f"{CH_ROOT}/fonts/{f.name}") for f in sorted((PANEL / "fonts").glob("*.woff2"))]
-        if channels.CHANNELS_F.exists():
+        if channel_catalog.catalog_path(channels.CHANNELS_F).exists():
             files += channel_parts()             # parts first, the index (channels.json) last
         for f, remote in files:
             h = sha(f)

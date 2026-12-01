@@ -1,4 +1,5 @@
 """Append new published channel discoveries to the panel without contacting any crawl source."""
+import channel_catalog
 import argparse
 import base64
 from datetime import datetime, timezone
@@ -81,20 +82,25 @@ def update(repo, db):
         return
     count = 0
     if new:
-        panel = json.loads(raw(repo,"data/channels.json",ref,data["channels.json"]["sha"]))
+        name = channel_catalog.COMPRESSED if channel_catalog.COMPRESSED in data else channel_catalog.LEGACY
+        panel = channel_catalog.decode(raw(repo, "data/" + name, ref, data[name]["sha"]))
         count = append_new(panel,new)
         if count:
-            body = json.dumps(panel,ensure_ascii=False,separators=(",",":")).encode()
+            body = channel_catalog.encode(panel)
             blob = gh(repo,"git/blobs",{"content":base64.b64encode(body).decode(),"encoding":"base64"})
-            entry = {"path":"data/channels.json","mode":"100644","type":"blob","sha":blob["sha"]}
+            entries = [{"path":"data/" + channel_catalog.COMPRESSED,"mode":"100644","type":"blob","sha":blob["sha"]}]
+            if name == channel_catalog.LEGACY:
+                entries.append({"path":"data/" + name,"mode":"100644","type":"blob","sha":None})
             # A concurrent panel update must be re-read and merged before acknowledging any inputs.
             for attempt in range(4):
                 current = gh(repo,"commits/main")
                 if current["sha"] != ref:
-                    current_data = gh(repo,"contents/data?ref="+current["sha"])
-                    if next(f["sha"] for f in current_data if f["name"]=="channels.json") != data["channels.json"]["sha"]:
+                    current_data = {f["name"]:f["sha"] for f in gh(repo,"contents/data?ref="+current["sha"])}
+                    if current_data.get(name) != data[name]["sha"] or (
+                        name == channel_catalog.LEGACY and channel_catalog.COMPRESSED in current_data
+                    ):
                         raise RuntimeError("Panel changed concurrently")
-                tree = gh(repo,"git/trees",{"base_tree":current["commit"]["tree"]["sha"],"tree":[entry]})
+                tree = gh(repo,"git/trees",{"base_tree":current["commit"]["tree"]["sha"],"tree":entries})
                 commit = gh(repo,"git/commits",{"message":f"Add {count} newly discovered channels to the panel catalog",
                                                 "tree":tree["sha"],"parents":[current["sha"]]})
                 try:

@@ -10,6 +10,7 @@ It uses its own key and base URL (CHANNELS_API_KEY / CHANNELS_API_BASE), so the
 ads sync key is never spent on it. It is off unless CHANNELS_API_KEY is set.
 On the first 429 it stops, records the pause, and makes no further requests.
 """
+import channel_catalog
 import datetime as dt
 import html
 import json
@@ -69,18 +70,22 @@ def keywords():
 
 
 def load():
-    if not CHANNELS_F.exists():
+    if not channel_catalog.catalog_path(CHANNELS_F).exists():
         return {}
-    rows = json.loads(CHANNELS_F.read_text("utf-8")).get("rows", [])
+    rows = channel_catalog.read(CHANNELS_F).get("rows", [])
     return {r[0]: dict(zip(FIELDS, r)) for r in rows}
 
 
 def save(chans, at):
     rows = sorted(chans.values(), key=lambda c: -(c.get("v") or 0))
     body = {"at": at, "fields": FIELDS, "rows": [[c.get(f) for f in FIELDS] for c in rows]}
-    text = json.dumps(body, ensure_ascii=False, separators=(",", ":"))
-    if not CHANNELS_F.exists() or CHANNELS_F.read_text("utf-8") != text:
-        CHANNELS_F.write_text(text, "utf-8")
+    target = CHANNELS_F.with_name(channel_catalog.COMPRESSED)
+    raw = channel_catalog.encode(body)
+    if not target.exists() or target.read_bytes() != raw:
+        pending = target.with_suffix(".tmp")
+        pending.write_bytes(raw)
+        pending.replace(target)
+    CHANNELS_F.unlink(missing_ok=True)
 
 
 def is_persian(ch):

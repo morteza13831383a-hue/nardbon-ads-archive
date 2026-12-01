@@ -10,6 +10,7 @@ data/channel_keywords.txt are not repeated.
 Output: data/channel_keywords_auto.txt (one term per line, most common first). Collectors read
 it after channel_keywords.txt. Re-run as the database grows: new fields surface on their own.
 """
+import channel_catalog
 import collections
 import glob
 import json
@@ -57,7 +58,7 @@ def tokens(text):
 
 
 def documents():
-    ch = json.loads((DATA / "channels.json").read_text("utf-8"))
+    ch = channel_catalog.read(DATA / "channels.json")
     for r in ch["rows"]:
         c = dict(zip(ch["fields"], r))
         yield f"{c.get('t') or ''} {c.get('d') or ''}"
