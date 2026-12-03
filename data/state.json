@@ -1,5 +1,5 @@
 {
- "cursor": "2026-12-03T13:36:10Z",
+ "cursor": "2026-12-03T14:36:09Z",
  "backfill": {
   "since": "2026-06-07T11:50:07Z",
   "done": false,
@@ -52,18 +52,6 @@
   "tgads/channels/channels-19.json": "0d282743cccb3efd"
  },
  "runs": [
-  {
-   "at": "2026-12-01T06:35:58Z",
-   "ok": true,
-   "error": null,
-   "new": 10,
-   "updated": 1,
-   "media": 0,
-   "missed": 0,
-   "sent_media": 0,
-   "sent_files": 1,
-   "secs": 16
-  },
   {
    "at": "2026-12-01T07:36:00Z",
    "ok": true,
@@ -767,9 +755,21 @@
    "sent_media": 0,
    "sent_files": 0,
    "secs": 19
+  },
+  {
+   "at": "2026-12-03T15:36:09Z",
+   "ok": true,
+   "error": null,
+   "new": 0,
+   "updated": 0,
+   "media": 0,
+   "missed": 0,
+   "sent_media": 0,
+   "sent_files": 0,
+   "secs": 16
   }
  ],
- "last_upload_ok": "2026-12-03T14:36:18Z",
+ "last_upload_ok": "2026-12-03T15:36:15Z",
  "lang_seen": {
   "-": 1633,
   "tr": 63,
