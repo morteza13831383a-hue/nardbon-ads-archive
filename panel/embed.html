@@ -1,0 +1,193 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<script>
+(function () {
+	'use strict';
+
+	var ALLOWED = {
+		'https://nardboon.com': 1,
+		'https://www.nardboon.com': 1,
+		'https://staging.nardboon.com': 1
+	};
+	var BASE = 'https://dl.nardboon.com/tgads/';
+	var bootCache = {};
+	var fastCache = {};
+
+	function norm(s) {
+		return String(s || '')
+			.replace(/[\u064A\u0649]/g, '\u06CC')
+			.replace(/\u0643/g, '\u06A9')
+			.replace(/\u200c/g, ' ')
+			.toLowerCase()
+			.trim();
+	}
+
+	function getJSON(url) {
+		return fetch(url, { credentials: 'omit' }).then(function (r) {
+			if (!r.ok) throw new Error('HTTP ' + r.status);
+			return r.json();
+		});
+	}
+
+	function loadBoot(kind) {
+		var k = kind === 'channels' ? 'ch' : 'ads';
+		if (!bootCache[k]) {
+			bootCache[k] = getJSON('./w/boot-' + k + '.json');
+		}
+		return bootCache[k];
+	}
+
+	function loadFast(kind) {
+		var k = kind === 'channels' ? 'ch' : 'ads';
+		if (!fastCache[k]) {
+			fastCache[k] = getJSON('./w/' + k + '-fast.json').then(function (d) {
+				var rows = (d && d.rows) || [];
+				if (k === 'ads') {
+					return rows.map(function (r) {
+						return {
+							advertiser: r[0],
+							title: r[1],
+							text: r[2],
+							cta: r[3],
+							niche: r[4],
+							niche_fa: r[5],
+							media_src: r[6] ? BASE + r[6] : '',
+							media_type: r[7],
+							days_active: r[8],
+							last_seen: r[9],
+							_s: norm(r[0] + ' ' + r[1] + ' ' + r[2] + ' ' + r[4] + ' ' + r[5])
+						};
+					});
+				}
+				return rows.map(function (r) {
+					return {
+						username: r[0],
+						title: r[1],
+						desc: r[2],
+						members: r[3],
+						views: r[4],
+						view_rate: r[5],
+						category: r[6],
+						ir_ads: r[7],
+						kind: r[8],
+						_s: norm(r[0] + ' ' + r[1] + ' ' + r[2] + ' ' + r[6])
+					};
+				});
+			});
+		}
+		return fastCache[k];
+	}
+
+	function matchWords(hay, q) {
+		if (!q) return true;
+		var clean = norm(q.replace(/^@/, ''));
+		if (!clean) return true;
+		var parts = clean.split(/\s+/);
+		for (var i = 0; i < parts.length; i++) {
+			if (parts[i] && hay.indexOf(parts[i]) === -1) return false;
+		}
+		return true;
+	}
+
+	async function runQuery(kind, p) {
+		var q = String(p.q || '').trim();
+		var cat = String(p.cat || 'all').trim();
+		var type = String(p.type || 'all').trim();
+		var sort = String(p.sort || (kind === 'channels' ? 'members' : 'days')).trim();
+		var eligible = String(p.eligible || '0') === '1';
+		var page = Math.max(1, Math.min(3, parseInt(p.page || '1', 10) || 1));
+		var boot = await loadBoot(kind).catch(function () { return null; });
+
+		if (boot && boot.pages && !q && !eligible) {
+			var bKey = '';
+			if (kind === 'channels') {
+				if (cat === 'all') bKey = 'all|' + sort + '|' + page;
+				else if (sort === 'members' && page === 1) bKey = 'cat:' + cat + '|members|1';
+			} else {
+				if (cat === 'all' && type === 'all') bKey = 'all|' + sort + '|' + page;
+				else if (cat !== 'all' && type === 'all' && sort === 'days' && page === 1) bKey = 'cat:' + cat + '|days|1';
+				else if (cat === 'all' && type !== 'all' && sort === 'days' && page === 1) bKey = 'type:' + type + '|days|1';
+			}
+			if (bKey && boot.pages[bKey]) {
+				return boot.pages[bKey];
+			}
+		}
+
+		var rows = await loadFast(kind);
+		var filtered;
+		if (kind === 'channels') {
+			var qUser = q.charAt(0) === '@' ? norm(q.slice(1)) : '';
+			filtered = rows.filter(function (it) {
+				if (cat && cat !== 'all' && it.category !== cat) return false;
+				if (eligible && !(it.ir_ads > 0)) return false;
+				if (qUser) return norm(it.username).indexOf(qUser) !== -1;
+				return matchWords(it._s, q);
+			}).slice();
+			filtered.sort(function (a, b) {
+				if (sort === 'views') return (b.views - a.views) || (b.members - a.members);
+				if (sort === 'ads') return (b.ir_ads - a.ir_ads) || (b.members - a.members);
+				return (b.members - a.members) || (b.views - a.views);
+			});
+		} else {
+			var advOnly = p.mode === 'advertiser' || q.charAt(0) === '@';
+			var qAdv = norm(q.replace(/^@/, ''));
+			filtered = rows.filter(function (it) {
+				if (cat && cat !== 'all' && it.niche !== cat) return false;
+				if (type === 'image' && it.media_type !== 'image') return false;
+				if (type === 'video' && it.media_type !== 'video') return false;
+				if (type === 'text' && it.media_type !== 'text') return false;
+				if (!q) return true;
+				if (advOnly) return norm(it.advertiser).indexOf(qAdv) !== -1;
+				return matchWords(it._s, q);
+			}).slice();
+			filtered.sort(function (a, b) {
+				if (sort === 'recent') {
+					return String(b.last_seen).localeCompare(String(a.last_seen)) || (b.days_active - a.days_active);
+				}
+				return (b.days_active - a.days_active) || String(b.last_seen).localeCompare(String(a.last_seen));
+			});
+		}
+
+		var per = 18;
+		var off = (page - 1) * per;
+		var slice = filtered.slice(off, off + per);
+		return {
+			items: slice,
+			page: page,
+			has_more: filtered.length > off + per && page < 3,
+			need_deep: Boolean(q && filtered.length < 6)
+		};
+	}
+
+	var initKind = new URLSearchParams(location.search).get('kind') === 'channels' ? 'channels' : 'ads';
+	loadBoot(initKind).then(function () {
+		setTimeout(function () { loadFast(initKind).catch(function () {}); }, 150);
+	}).catch(function () {});
+
+	window.addEventListener('message', async function (ev) {
+		if (!ALLOWED[ev.origin] || !ev.data || !ev.data.nbArchReq) return;
+		var reqId = ev.data.nbArchReq;
+		var cmd = ev.data.cmd;
+		var kind = ev.data.kind === 'channels' ? 'channels' : 'ads';
+		try {
+			if (cmd === 'boot') {
+				var b = await loadBoot(kind);
+				var defKey = kind === 'channels' ? 'all|members|1' : 'all|days|1';
+				ev.source.postMessage({
+					nbArchRes: reqId,
+					ok: true,
+					stats: b.stats,
+					initial: (b.pages && b.pages[defKey]) || null
+				}, ev.origin);
+				setTimeout(function () { loadFast(kind).catch(function () {}); }, 50);
+			} else if (cmd === 'query') {
+				var res = await runQuery(kind, ev.data.params || {});
+				ev.source.postMessage({ nbArchRes: reqId, ok: true, data: res }, ev.origin);
+			}
+		} catch (err) {
+			ev.source.postMessage({ nbArchRes: reqId, ok: false, error: String(err && err.message || err) }, ev.origin);
+		}
+	});
+})();
+</script>
