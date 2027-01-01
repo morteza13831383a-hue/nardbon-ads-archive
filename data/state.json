@@ -1,5 +1,5 @@
 {
- "cursor": "2027-01-01T05:35:48Z",
+ "cursor": "2027-01-01T06:34:26Z",
  "backfill": {
   "since": "2026-06-07T11:50:07Z",
   "done": false,
@@ -55,21 +55,9 @@
   "tgads/w/boot-ads.json": "7b3d6b531de8ff60",
   "tgads/w/boot-ch.json": "807dfbd62982cba4",
   "tgads/w/ch-fast.json": "794009cb6761badc",
-  "tgads/data/2027-01.json": "1b9c1be88fd2b96b"
+  "tgads/data/2027-01.json": "649d094f167c4996"
  },
  "runs": [
-  {
-   "at": "2026-12-29T23:35:47Z",
-   "ok": true,
-   "error": null,
-   "new": 16,
-   "updated": 9,
-   "media": 0,
-   "missed": 0,
-   "sent_media": 0,
-   "sent_files": 1,
-   "secs": 20
-  },
   {
    "at": "2026-12-30T00:36:00Z",
    "ok": true,
@@ -777,9 +765,21 @@
    "sent_media": 0,
    "sent_files": 1,
    "secs": 22
+  },
+  {
+   "at": "2027-01-01T07:34:27Z",
+   "ok": true,
+   "error": null,
+   "new": 4,
+   "updated": 2,
+   "media": 0,
+   "missed": 0,
+   "sent_media": 0,
+   "sent_files": 1,
+   "secs": 18
   }
  ],
- "last_upload_ok": "2027-01-01T06:35:58Z",
+ "last_upload_ok": "2027-01-01T07:34:33Z",
  "lang_seen": {
   "-": 4101,
   "tr": 63,
@@ -788,7 +788,7 @@
   "ar": 708,
   "my": 47,
   "en": 496,
-  "fa": 40253,
+  "fa": 40263,
   "uz": 63,
   "zh": 26,
   "id": 44,
