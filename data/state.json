@@ -1,5 +1,5 @@
 {
- "cursor": "2027-01-01T09:35:45Z",
+ "cursor": "2027-01-01T10:35:59Z",
  "backfill": {
   "since": "2026-06-07T11:50:07Z",
   "done": false,
@@ -58,18 +58,6 @@
   "tgads/data/2027-01.json": "d711ad4a96185607"
  },
  "runs": [
-  {
-   "at": "2026-12-30T04:36:03Z",
-   "ok": true,
-   "error": null,
-   "new": 3,
-   "updated": 2,
-   "media": 0,
-   "missed": 0,
-   "sent_media": 0,
-   "sent_files": 1,
-   "secs": 25
-  },
   {
    "at": "2026-12-30T05:35:49Z",
    "ok": true,
@@ -777,6 +765,16 @@
    "sent_media": 0,
    "sent_files": 1,
    "secs": 20
+  },
+  {
+   "at": "2027-01-01T11:36:00Z",
+   "ok": false,
+   "error": "upload: upload tgads/data/2027-01.json failed: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+   "new": 3,
+   "updated": 7,
+   "media": 0,
+   "missed": 0,
+   "secs": 207
   }
  ],
  "last_upload_ok": "2027-01-01T10:35:54Z",
@@ -788,7 +786,7 @@
   "ar": 710,
   "my": 47,
   "en": 496,
-  "fa": 40306,
+  "fa": 40317,
   "uz": 63,
   "zh": 26,
   "id": 44,
