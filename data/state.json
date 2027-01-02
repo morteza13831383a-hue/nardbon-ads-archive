@@ -1,5 +1,5 @@
 {
- "cursor": "2027-01-02T19:35:48Z",
+ "cursor": "2027-01-02T20:35:45Z",
  "backfill": {
   "since": "2026-06-07T11:50:07Z",
   "done": false,
@@ -58,18 +58,6 @@
   "tgads/data/2027-01.json": "30037e997c961942"
  },
  "runs": [
-  {
-   "at": "2026-12-31T14:35:53Z",
-   "ok": true,
-   "error": null,
-   "new": 8,
-   "updated": 3,
-   "media": 0,
-   "missed": 0,
-   "sent_media": 0,
-   "sent_files": 1,
-   "secs": 55
-  },
   {
    "at": "2026-12-31T15:35:48Z",
    "ok": true,
@@ -731,6 +719,16 @@
    "media": 0,
    "missed": 0,
    "secs": 116
+  },
+  {
+   "at": "2027-01-02T21:35:46Z",
+   "ok": false,
+   "error": "upload: HTTP receiver not reachable: HTTPSConnectionPool(host='dl.nardboon.com', port=443): Max retries exceeded with url: /nb-upload.php?ping=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='dl.nardboon.com', port=443) at 0x7f07de1bfcb0>, 'Connection to dl.nardboon.com timed out. (connect timeout=30)'))",
+   "new": 6,
+   "updated": 9,
+   "media": 0,
+   "missed": 0,
+   "secs": 111
   }
  ],
  "last_upload_ok": "2027-01-02T01:36:15Z",
@@ -739,10 +737,10 @@
   "tr": 63,
   "he": 39,
   "ru": 732,
-  "ar": 723,
+  "ar": 725,
   "my": 47,
   "en": 496,
-  "fa": 40750,
+  "fa": 40764,
   "uz": 63,
   "zh": 26,
   "id": 44,
